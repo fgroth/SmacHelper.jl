@@ -7,14 +7,16 @@ using Printf
     plot_scale(ax::PyCall.PyObject; size_physical::Union{Real,Tuple{<:Real,<:Real}}, scale_fraction::Real=0.33,
                centered_scale::Bool=false,
                length_unit_name::AbstractString="pc"*L"h^{-1}", length_unit_prefix::String="k", keep_prefix::Bool=true,
-               show_order_of_magnitude_limit::Int=-1)
+               show_order_of_magnitude_limit::Int=-1,
+               color="white")
 
 Overplot the physical scale on the lower left of the image.
 """
 function plot_scale(ax::PyCall.PyObject; size_physical::Union{Real,Tuple{<:Real,<:Real}}, scale_fraction::Real=0.33,
                     centered_scale::Bool=false,
                     length_unit_name::AbstractString="pc"*L"h^{-1}", length_unit_prefix::String="k", keep_prefix::Bool=true,
-                    show_order_of_magnitude_limit::Int=-1)
+                    show_order_of_magnitude_limit::Int=-1,
+                    color="white")
     # add bar indicating the size of the image
     if (!isa(size_physical,Real) || size_physical > 0) && (scale_fraction != 0)
         if scale_fraction > 1.0 || scale_fraction < 0
@@ -41,12 +43,12 @@ function plot_scale(ax::PyCall.PyObject; size_physical::Union{Real,Tuple{<:Real,
         
         ax.plot([-0.5,0.5].* (max_prefactor * 10^order_of_magnitude * x_length_image/x_size_physical) .+ x_length_image*center_fraction,
                 minimum(ylim_image) .+ [0.05,0.05].*y_length_image,
-                linestyle="solid",marker="",color="white")
+                linestyle="solid",marker="",color=color)
 
         ax.text(center_fraction, 0.06,
                 number_to_text(max_prefactor, order_of_magnitude, length_unit_name, length_unit_prefix,
                                keep_prefix=keep_prefix, show_order_of_magnitude_limit=show_order_of_magnitude_limit),
-                color="white", horizontalalignment="center", verticalalignment="bottom", transform=ax.transAxes)
+                color=color, horizontalalignment="center", verticalalignment="bottom", transform=ax.transAxes)
     end
 end
 
