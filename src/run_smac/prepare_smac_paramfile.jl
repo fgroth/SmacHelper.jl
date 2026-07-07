@@ -222,8 +222,22 @@ Return OUTPUT_MAP and OUTPUT_SUB (integers).
 function choose_output_map(property::String)
     # choose the output map type.
     i_output_sub = -1
-    if property == "TEMP"
+    if startswith(property,"TEMP")
         i_output_map = 2
+        if contains(property,"X-RAY-simple")
+            i_output_sub = 1
+        elseif contains(property,"X-RAY")
+            # tabulated cooling function
+            i_output_sub = 2
+        elseif endswith(property,"spectroscopic")
+            i_output_sub = 3
+        elseif endswith(property,"ew") || (contains(property,"emission") && contains(property,"weighted"))
+            # emission weighted
+            i_output_sub = 4
+        else
+            # default: mass weighted
+            i_output_sub = 0
+        end
     elseif property == "RHO"
         i_output_map = 1
     elseif contains(property,"tSZ")
@@ -237,7 +251,7 @@ function choose_output_map(property::String)
         i_output_map = 11
     elseif contains(property,"VEL")
         i_output_map = 10
-    elseif contains(property,"X-RAY")
+    elseif startswith(property,"X-RAY")
         i_output_map = 6
         if contains(property,"simple")
             i_output_sub = 0
