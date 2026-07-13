@@ -8,7 +8,7 @@ using Printf
                          property::String="RHO", projection::String="yz",
                          resolution::Int64=1024,
                          parallel_version::Bool=false,
-                         image_size_kpc::Real=-1, rvir_to_plot::Number=3,
+                         image_size_kpc::Real=-1, half_imsize_rvir::Number=3,
                          image_depth_kpc::Real=-1, thin::Number=1,
                          distr_scheme::String="SPH",
                          fits_dir::String="fits",
@@ -26,7 +26,7 @@ function write_smac_paramfile(; gadget_data::GadgetData,
                               property::String="RHO", projection::String="yz",
                               resolution::Int64=1024,
                               parallel_version::Bool=false,
-                              image_size_kpc::Real=-1, rvir_to_plot::Number=3,
+                              image_size_kpc::Real=-1, half_imsize_rvir::Number=3,
                               image_depth_kpc::Real=-1, thin::Number=1,
                               distr_scheme::String="SPH",
                               fits_dir::String="fits",
@@ -63,7 +63,7 @@ function write_smac_paramfile(; gadget_data::GadgetData,
 
     # choose the image size
     if image_size_kpc < 0
-        image_size_xy = halo_radius *scale_factor*2*rvir_to_plot/h0
+        image_size_xy = halo_radius *scale_factor*2*half_imsize_rvir*h0
     else
 	image_size_xy = image_size_kpc
     end
