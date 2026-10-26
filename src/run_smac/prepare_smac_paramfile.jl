@@ -61,9 +61,12 @@ function write_smac_paramfile(; gadget_data::GadgetData,
         opening_angle = 1.0
     end
 
-    # choose the image size
+    # choose the image size in kpc
     if image_size_kpc < 0
-        image_size_xy = halo_radius *scale_factor*2*half_imsize_rvir*h0
+        # factor 1/h0 to convert from kpc/h to kpc
+        # factor 2 from half image size to full image size
+        # scale factor from comoving to physical units
+        image_size_xy = halo_radius *scale_factor*2*half_imsize_rvir/h0
     else
 	image_size_xy = image_size_kpc
     end
