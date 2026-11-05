@@ -28,6 +28,9 @@ function radius_array_map_wcs(fitsfile::String; kwargs...)
     end
 end
 function radius_array_map_wcs(f::FITSIO.FITS; angular_diameter_distance::Float64, radec_center::Union{Nothing,Tuple{<:Real,<:Real}}=nothing)
+    if angular_diameter_distance <= 0
+        error("angular_diameter_distance has to be > 0.")
+    end
     data = read_maps_data(f)
     fits_index = find_maps_index(f)
     header = FITSIO.read_header(f[fits_index])
