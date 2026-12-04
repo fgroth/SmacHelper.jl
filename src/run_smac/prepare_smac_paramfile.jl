@@ -263,8 +263,12 @@ function choose_output_map(property::String)
         else
             i_output_sub = 4
         end
+    elseif property == "DM"
+        i_output_map = 101
     elseif property == "stars"
         i_output_map = 201
+    elseif property in ["Z","metallicity"]
+        i_output_map = 202
     end
 
     return i_output_map, i_output_sub
