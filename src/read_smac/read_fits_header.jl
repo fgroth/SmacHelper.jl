@@ -210,3 +210,20 @@ function fits_is_from_simulation(hdu::FITSIO.HDU)
         return true
     end
 end
+
+"""
+    get_image_units(fitsfile::String)
+    get_image_units(f::FITSIO.FITS)
+
+Return the units of the image.
+"""
+function get_image_units(fitsfile::String)
+    FITS(fitsfile) do f
+        get_image_units(f)
+    end
+end
+function get_image_units(f::FITSIO.FITS)
+    header = get_fits_header(f)
+    fits_index = find_maps_index(f)
+    return header["OUTUNIT"]
+end

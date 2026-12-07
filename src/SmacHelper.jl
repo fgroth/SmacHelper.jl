@@ -22,7 +22,8 @@ export get_fits_header,
     get_los_from_fitsfile,
     get_observer_position_from_fitsfile,
     get_cluster_position_from_fitsfile,
-    fits_is_from_simulation
+    fits_is_from_simulation,
+    get_image_units
 
 include(joinpath("read_smac", "read_wcs.jl"))
 export get_image_size_wcs
